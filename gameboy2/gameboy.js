@@ -1,3 +1,5 @@
+//juchi Gameboy emulator written in JavaScript
+
 var GameboyJS;
 (function (GameboyJS) {
 "use strict";
