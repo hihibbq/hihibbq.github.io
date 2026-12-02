@@ -18,17 +18,6 @@
     <button onclick="g.pause(false);">Run</button>
 </p>
 
-<p class="commands">
-    <label>
-        Screen zoom
-        <select id="screen-zoom" onchange="g.setScreenZoom(this.value);">
-            <option value="1" selected>1</option>
-            <option value="2">2</option>
-            <option value="3">3</option>
-        </select>
-    </label>
-</p>
-
 <p>
     <span id="status"></span> <span id="game-name"></span>
 </p>
@@ -36,7 +25,7 @@
 
 <div class="rom-section">
     <div id="rom-file">
-        <label>ROM file: <input type="file" id="file"/></label>
+        <label>ROM: <input type="file" id="file"/></label>
     </div>
 </div>
 </div>
@@ -47,13 +36,11 @@
 // configuration
 var opts = {
     romReaders: [
-        new GameboyJS.RomFileReader(),
-        new GameboyJS.RomDropFileReader(document.getElementById('dropzone'))
+        new GameboyJS.RomFileReader()
     ]
 };
 var g = new GameboyJS.Gameboy(document.getElementById('canvas'), opts);
-g.setSoundEnabled(document.getElementById('sound-enable').checked);
-g.setScreenZoom(document.getElementById('screen-zoom').value);
+g.setScreenZoom(1);
 </script>
 
 </body>
