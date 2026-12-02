@@ -29,18 +29,56 @@
     </div>
 </div>
 </div>
+    <div id="gallery">'</div>
 
 <script type="text/javascript" src="https://hihibbq.github.io/gameboy2/gameboy.js"></script>
 
 <script type="text/javascript">
 // configuration
-var opts = {
-    romReaders: [
-        new GameboyJS.RomFileReader()
-    ]
-};
+var opts = {romReaders: [ new GameboyJS.RomFileReader() ]};
 var g = new GameboyJS.Gameboy(document.getElementById('canvas'), opts);
 g.setScreenZoom(1);
+
+// Option A: Trigger an automatic file download
+function takeScreenshot(canvasElement) {
+  const imageURL = canvasElement.toDataURL('image/png');
+  const link = document.createElement('a');
+  link.href = imageURL;
+  link.download = `gb-screenshot-${Date.now()}.png`;
+  link.click();
+}
+
+// Option B: Append to a gallery container on the page
+function takeScreenshot2(canvasElement) {
+  const imageURL = canvasElement.toDataURL('image/png');
+  const img = document.createElement('img');
+  img.src = imageURL;
+  document.getElementById('gallery').appendChild(img);
+}
+
+
+function startRandomScreenshots(canvasSelector, minSeconds = 10, maxSeconds = 60) {
+  const canvas = document.querySelector(canvasSelector);
+  if (!canvas) {
+    console.error('Game Boy canvas not found.');
+    return;
+  }
+
+  function scheduleNext() {
+    // Pick a random delay between minSeconds and maxSeconds
+    const delayMs = (Math.random() * (maxSeconds - minSeconds) + minSeconds) * 1000;
+
+    setTimeout(() => {
+      takeScreenshot2(canvas);
+      scheduleNext(); // Schedule the next random capture
+    }, delayMs);
+  }
+
+  scheduleNext();
+}
+
+// Take a screenshot every 15 to 45 seconds
+startRandomScreenshots('canvas', 5, 15);
 </script>
 
 </body>
